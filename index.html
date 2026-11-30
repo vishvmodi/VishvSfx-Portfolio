@@ -1,1208 +1,591 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vishv Modi — Thumbnail Designer</title>
-<meta name="description" content="Portfolio of Vishv Modi, a YouTube thumbnail designer specializing in high-CTR, scroll-stopping thumbnail design.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vishv Modi — YouTube &amp; Gaming Thumbnail Designer</title>
+  <meta name="description" content="Vishv Modi is a freelance YouTube and gaming thumbnail designer crafting high-impact thumbnails that turn attention into clicks.">
+  <meta name="keywords" content="YouTube Thumbnail Designer, Gaming Thumbnail Designer, Professional YouTube Thumbnails, Gaming Thumbnail Design, YouTube Graphic Designer, Vishv Modi, VishvSFX">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vishv Modi — YouTube &amp; Gaming Thumbnail Designer">
+  <meta property="og:description" content="High-impact YouTube thumbnails designed to turn attention into clicks.">
+  <meta property="og:image" content="black myth wukong 2.jpg">
 
-<link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff4d24'/%3E%3Ctext x='16' y='23' font-size='20' font-family='Impact,sans-serif' fill='white' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <!-- Moving 3D Background Thumbnail Grid -->
+  <div class="wall" id="wall" aria-hidden="true">
+    <div class="wall__plane" id="wallPlane"></div>
+    <div class="wall__scrim"></div>
+  </div>
 
-<!-- Ambient glow layers -->
-<div class="glow-field" aria-hidden="true">
-  <span class="glow glow--a"></span>
-  <span class="glow glow--b"></span>
-  <span class="glow glow--c"></span>
-</div>
+  <!-- Atmospheric Lighting Vignette -->
+  <div class="studio-vignette" aria-hidden="true"></div>
 
-
-<!-- ===== NAVBAR ===== -->
-<header class="nav" id="top">
-  <div class="nav__inner">
-
-    <a href="#top" class="nav__logo">
-      <span class="nav__logo-mark">V</span>
-      <span class="nav__logo-text">
-        Vishv Modi<em>Thumbnails</em>
-      </span>
-    </a>
+  <!-- ===== FLOATING NAVIGATION ===== -->
+  <header class="nav" id="top">
+    <div class="nav__inner">
+      <a href="#home" class="nav__logo" aria-label="Vishv Modi Home">
+        <span class="nav__logo-mark" aria-hidden="true">V</span>
+        <span class="nav__logo-text">
+          Vishv Modi<em>VishvSFX Studio</em>
+        </span>
+      </a>
 
       <button
-      class="nav__burger"
-      id="navBurger"
-      aria-label="Toggle menu"
-      aria-expanded="false"
-    >
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-    <nav class="nav__links" id="navLinks">
-      <a href="#work" class="nav__link">Work</a>
-      <a href="#about" class="nav__link">About</a>
-      <a href="#tools" class="nav__link">Tools</a>
-      <a href="#testimonials" class="nav__link">Reviews</a>
-      <a href="#contact" class="nav__link nav__link--cta">Hire Me</a>
-    </nav>
-  </div>
-</header>
+        type="button"
+        class="nav__burger"
+        id="navBurger"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
+      <nav class="nav__links" id="navLinks" aria-label="Primary navigation">
+        <a href="#home" class="nav__link">Home</a>
+        <a href="#work" class="nav__link">Work</a>
+        <a href="#creators" class="nav__link">Creators</a>
+        <a href="#about" class="nav__link">About</a>
+        <a href="#process" class="nav__link">Process</a>
+        <a href="#pricing" class="nav__link">Pricing</a>
+        <a href="#contact" class="nav__link nav__link--cta">Contact</a>
+      </nav>
+    </div>
+    <div class="nav__progress" aria-hidden="true">
+      <span class="nav__progress-bar" id="scrollProgress"></span>
+    </div>
+  </header>
 
-<main>
+  <main>
+    <!-- ===== HERO — 3D IMMERSIVE STAGE ===== -->
+    <section class="hero" id="home" aria-label="Introduction">
+      <div class="hero__stage">
+        <!-- Left: Editorial Copy -->
+        <div class="hero__content">
+          <p class="hero__eyebrow">YouTube &amp; Gaming Thumbnail Designer</p>
 
+          <h1 class="hero__title">
+            <span class="hero__line">YOUR NEXT</span>
+            <span class="hero__line hero__line--accent">BIG CLICK</span>
+            <span class="hero__line">STARTS HERE.</span>
+          </h1>
 
-<!-- ===== HERO ===== -->
-<section class="hero">
+          <p class="hero__sub">
+            High-impact YouTube thumbnails designed to turn attention into clicks.
+          </p>
 
-  <div class="hero__inner">
+          <div class="hero__actions">
+            <a href="#work" class="btn btn--primary">
+              <span>Explore My Work</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn--ghost">Let's Work Together</a>
+          </div>
+        </div>
 
-    <div class="hero__portrait">
+        <!-- Right: Cleanly Aligned 3D Floating Canvas Composition -->
+        <div class="hero__spatial" id="heroSpatial" aria-hidden="true">
+          <div class="hero__glow-orb"></div>
 
-      <div class="hero__frame">
+          <figure class="spatial-card spatial-card--back-left" data-depth="0.45" data-rx="4" data-ry="9" data-rz="-2.5">
+            <div class="spatial-card__frame">
+              <img src="Resident Evil Requiem1 4k.jpg" alt="" loading="eager" fetchpriority="high">
+              <span class="spatial-card__sheen"></span>
+              <figcaption class="spatial-card__tag spatial-card__tag--top">Horror Gaming</figcaption>
+            </div>
+          </figure>
 
-        <div class="hero__frame-glow"></div>
+          <figure class="spatial-card spatial-card--back-right" data-depth="0.55" data-rx="-4" data-ry="-9" data-rz="2.5">
+            <div class="spatial-card__frame">
+              <img src="last of us 4 gradient.jpg" alt="" loading="eager" fetchpriority="high">
+              <span class="spatial-card__sheen"></span>
+              <figcaption class="spatial-card__tag spatial-card__tag--top">The Last of Us</figcaption>
+            </div>
+          </figure>
 
+          <figure class="spatial-card spatial-card--front-left" data-depth="0.95" data-rx="-3" data-ry="8" data-rz="2">
+            <div class="spatial-card__frame">
+              <img src="phantom blade 4k improved.jpg" alt="" loading="eager" fetchpriority="high">
+              <span class="spatial-card__sheen"></span>
+              <figcaption class="spatial-card__tag spatial-card__tag--bottom">Phantom Blade</figcaption>
+            </div>
+          </figure>
+
+          <figure class="spatial-card spatial-card--front-right" data-depth="1.05" data-rx="3" data-ry="-8" data-rz="-2">
+            <div class="spatial-card__frame">
+              <img src="rdr2 2 4k gradient.jpg" alt="" loading="eager" fetchpriority="high">
+              <span class="spatial-card__sheen"></span>
+              <figcaption class="spatial-card__tag spatial-card__tag--bottom">RDR2 Chaos</figcaption>
+            </div>
+          </figure>
+
+          <figure class="spatial-card spatial-card--hero" data-depth="1.2" data-rx="1.5" data-ry="-4" data-rz="0">
+            <div class="spatial-card__frame">
+              <img src="chill stream 4k.jpg" alt="" loading="eager" fetchpriority="high">
+              <span class="spatial-card__sheen"></span>
+              <figcaption class="spatial-card__tag spatial-card__tag--bottom">Chill Stream</figcaption>
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Minimal Scroll Indicator -->
+      <a href="#work" class="hero__scroll" aria-label="Scroll to Selected Work">
+        <span class="hero__scroll-line"></span>
+        <span class="hero__scroll-text">Scroll to explore</span>
+      </a>
+    </section>
+
+    <!-- ===== 01. MY WORK (PORTFOLIO SHOWCASE) ===== -->
+    <section class="section" id="work">
+      <div class="section__head reveal">
+        <span class="section__index">01 / PERSONAL SHOWCASE</span>
+        <h2 class="section__title">Selected Work</h2>
+        <div class="section__rule"></div>
+      </div>
+
+      <div class="gallery-bar reveal">
+        <p class="section__sub">
+          Original concepts and game-focused thumbnails designed in my signature high-contrast style. Click any frame to inspect it full screen.
+        </p>
+
+        <div class="filters" id="galleryFilters" role="group" aria-label="Filter personal work by category">
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter" data-filter="gta" aria-pressed="false">GTA V</button>
+          <button type="button" class="filter" data-filter="horror" aria-pressed="false">Horror Gaming</button>
+          <button type="button" class="filter" data-filter="minecraft" aria-pressed="false">Minecraft</button>
+          <button type="button" class="filter" data-filter="action" aria-pressed="false">Action &amp; Adventure</button>
+          <button type="button" class="filter" data-filter="other" aria-pressed="false">Other Gaming</button>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- ===== 02. WORK WITH CREATORS (CLIENT WORK) ===== -->
+    <section class="section" id="creators">
+      <div class="section__head reveal">
+        <span class="section__index">02 / CLIENT COMMISSIONS</span>
+        <h2 class="section__title">Work With Creators</h2>
+        <div class="section__rule"></div>
+      </div>
+
+      <p class="section__sub reveal">
+        Thumbnails crafted directly for YouTube gaming creators and livestreamers, tailored to each creator's face, branding, and channel style.
+      </p>
+
+      <div class="gallery-grid gallery-grid--creators" id="creatorsGrid"></div>
+    </section>
+
+    <!-- ===== 03. ABOUT ME ===== -->
+    <section class="section" id="about">
+      <div class="section__head reveal">
+        <span class="section__index">03 / STUDIO MINDSET</span>
+        <h2 class="section__title">Behind Every Click, There's A Creative Mind.</h2>
+        <div class="section__rule"></div>
+      </div>
+
+      <div class="about-stage reveal">
+        <!-- Interactive 3D Portrait Composition -->
+        <div class="about-visual" id="aboutVisual">
+          <div class="about-visual__glow" aria-hidden="true"></div>
+
+          <div class="about-visual__orbit" aria-hidden="true">
+            <div class="about-mini about-mini--top">
+              <img src="God of war variation2 4k gradient.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="about-mini about-mini--bottom">
+              <img src="RDR2 new 4k quality.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="about-chip">Ps / Ae / Pr</div>
+          </div>
+
+          <div class="about-portrait" id="aboutPortrait">
+            <img src="me1.jpg" alt="Portrait of Vishv Modi, YouTube thumbnail designer" loading="lazy" decoding="async">
+            <div class="about-portrait__glare" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Bio & Creative Philosophy -->
+        <div class="about-copy">
+          <p class="about-copy__lead">
+            I'm <strong>Vishv Modi</strong>, a freelance YouTube thumbnail designer specializing in gaming content.
+          </p>
+          <p class="about-copy__body">
+            A viewer decides whether to click in a fraction of a second—usually on a small mobile screen surrounded by competing videos. I combine gaming culture, audience psychology, visual storytelling, and clean YouTube packaging so every frame reads clearly, builds immediate curiosity, and stays true to the video behind it.
+          </p>
+          <p class="about-copy__body">
+            Whether it's an atmospheric story campaign, a chaotic GTA V heist, a tense horror stream, or a high-energy creator collab, I treat each thumbnail like a movie poster engineered for the YouTube feed.
+          </p>
+
+          <div class="about-tools" aria-label="Primary design tools">
+            <span class="tool-pill">Photoshop</span>
+            <span class="tool-pill">After Effects</span>
+            <span class="tool-pill">Premiere Pro</span>
+            <span class="tool-pill">ChatGPT</span>
+            <span class="tool-pill">Gemini</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 04. MY DESIGN PROCESS ===== -->
+    <section class="section" id="process">
+      <div class="section__head reveal">
+        <span class="section__index">04 / WORKFLOW</span>
+        <h2 class="section__title">My Design Process</h2>
+        <div class="section__rule"></div>
+      </div>
+
+      <p class="section__sub reveal">
+        Every thumbnail goes through a focused four-stage pipeline built for clarity and click appeal.
+      </p>
+
+      <div class="process-pipeline reveal" id="processPipeline">
+        <div class="process-track" aria-hidden="true">
+          <span class="process-track__fill" id="processTrackFill"></span>
+        </div>
+
+        <article class="process-card" data-step="01">
+          <span class="process-card__num">01</span>
+          <h3 class="process-card__title">Understand</h3>
+          <p class="process-card__desc">
+            Understand the creator, game, video concept and target audience.
+          </p>
+        </article>
+
+        <article class="process-card" data-step="02">
+          <span class="process-card__num">02</span>
+          <h3 class="process-card__title">Conceptualize</h3>
+          <p class="process-card__desc">
+            Develop a strong visual direction and thumbnail concept.
+          </p>
+        </article>
+
+        <article class="process-card" data-step="03">
+          <span class="process-card__num">03</span>
+          <h3 class="process-card__title">Design</h3>
+          <p class="process-card__desc">
+            Create an engaging thumbnail using professional composition, lighting, colors and visual storytelling.
+          </p>
+        </article>
+
+        <article class="process-card" data-step="04">
+          <span class="process-card__num">04</span>
+          <h3 class="process-card__title">Deliver</h3>
+          <p class="process-card__desc">
+            Deliver a polished, high-quality thumbnail ready for YouTube.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 05. BEFORE & AFTER ===== -->
+    <section class="section" id="compare">
+      <div class="section__head reveal">
+        <span class="section__index">05 / TRANSFORMATION</span>
+        <h2 class="section__title">Before &amp; After</h2>
+        <div class="section__rule"></div>
+      </div>
+
+      <p class="section__sub reveal">
+        Drag the divider or use Left / Right arrow keys to compare the original composition with the final redesign.
+      </p>
+
+      <div class="compare-shell reveal">
         <div
-          class="hero__photo"
-          role="img"
-          aria-label="Portrait of Vishv Modi"
+          class="compare-frame"
+          id="compareFrame"
+          style="--pos: 50%;"
+          role="slider"
+          tabindex="0"
+          aria-label="Drag to compare original thumbnail with redesigned thumbnail"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="50"
         >
-          <img
-            src="me1.jpg"
-            alt="Portrait of Vishv Modi"
-            class="hero__photo-img"
-            style="width:100%;height:100%;object-fit:cover;display:block;"
+          <img class="compare-frame__img compare-frame__img--after" src="1 after.jpg" alt="Redesigned thumbnail after color, lighting, and composition upgrade" loading="lazy" decoding="async">
+          <img class="compare-frame__img compare-frame__img--before" src="1 before.jpg" alt="Original thumbnail before redesign" loading="lazy" decoding="async">
+
+          <span class="compare-frame__badge compare-frame__badge--before">Before</span>
+          <span class="compare-frame__badge compare-frame__badge--after">After</span>
+
+          <div class="compare-frame__divider" aria-hidden="true">
+            <span class="compare-frame__knob">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
+                <path d="M14 6l-6 6 6 6M10 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 06. TESTIMONIALS ===== -->
+    <section class="section" id="testimonials">
+      <div class="section__head reveal">
+        <span class="section__index">06 / CREATOR FEEDBACK</span>
+        <h2 class="section__title">What Creators Say</h2>
+        <div class="section__rule"></div>
+      </div>
+
+      <p class="section__sub reveal">
+        Unedited words from creators I've designed thumbnails for.
+      </p>
+
+      <div class="testi-stage reveal">
+        <article class="testi-card">
+          <p class="testi-card__quote">
+            "Had a really great experience . The thumbnail turned out absolutely awesome and way better than I expected. The design is clean, eye-catching, and perfect for my gaming content. Really happy with the result and definitely recommend their work! 🔥🎮."
+          </p>
+          <div class="testi-card__author">
+            <img src="default pfp.png" alt="Kapable Gaming avatar" class="testi-card__avatar" loading="lazy" decoding="async">
+            <div class="testi-card__meta">
+              <a href="https://youtube.com/@kapablegaming?si=xnCeAig030LSRdQd" target="_blank" rel="noopener noreferrer" class="testi-card__name">
+                Kapable Gaming ↗
+              </a>
+              <span class="testi-card__role">Gaming Creator &amp; Live Streamer</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="testi-card">
+          <p class="testi-card__quote">
+            "bro u r professional of this field, u better know what people like, what they click more, what they find attractive."
+          </p>
+          <div class="testi-card__author">
+            <img src="default pfp.png" alt="Rules Haryanvi avatar" class="testi-card__avatar" loading="lazy" decoding="async">
+            <div class="testi-card__meta">
+              <a href="https://youtube.com/@rulesharyanvi?si=NoHU-rh45KBNufCo" target="_blank" rel="noopener noreferrer" class="testi-card__name">
+                Rules Haryanvi ↗
+              </a>
+              <span class="testi-card__role">Gaming Creator</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="testi-card">
+          <p class="testi-card__quote">
+            "Honestly, the edit is clean, crisp, and high quality!✨ He really knows how to blend the streamer's vibe with game art seamlessly. Highly recommended if you want your stream thumbnails to stand out!🤩."
+          </p>
+          <div class="testi-card__author">
+            <img src="default pfp.png" alt="DivyaXE avatar" class="testi-card__avatar" loading="lazy" decoding="async">
+            <div class="testi-card__meta">
+              <span class="testi-card__name">DivyaXE</span>
+              <span class="testi-card__role">Gaming Creator</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 07. PRICING & BULK OFFERS ===== -->
+    <section class="section" id="pricing">
+      <div class="section__head reveal">
+        <span class="section__index">07 / RATES &amp; PACKAGES</span>
+        <h2 class="section__title">Premium Gaming Thumbnails</h2>
+        <div class="section__rule"></div>
+      </div>
+
+      <p class="section__sub reveal">
+        Make every click count — fixed single rate and bulk packages for consistent uploads.
+      </p>
+
+      <div class="rates-panel reveal">
+        <div class="rates-grid">
+          <article class="rate-card">
+            <span class="rate-card__label">1 Thumbnail</span>
+            <div class="rate-card__price-row">
+              <span class="rate-card__amount">₹470</span>
+            </div>
+            <p class="rate-card__note">Fixed Price</p>
+          </article>
+
+          <article class="rate-card">
+            <span class="rate-card__label">2 Thumbnails</span>
+            <div class="rate-card__price-row">
+              <span class="rate-card__amount">₹900</span>
+              <span class="rate-card__save">
+                <em>Save</em>
+                <strong>₹40</strong>
+              </span>
+            </div>
+            <p class="rate-card__note">₹450 per thumbnail</p>
+          </article>
+
+          <article class="rate-card">
+            <span class="rate-card__label">3 Thumbnails</span>
+            <div class="rate-card__price-row">
+              <span class="rate-card__amount">₹1,299</span>
+              <span class="rate-card__save">
+                <em>Save</em>
+                <strong>₹111</strong>
+              </span>
+            </div>
+            <p class="rate-card__note">₹433 per thumbnail</p>
+          </article>
+
+          <article class="rate-card">
+            <span class="rate-card__label">5 Thumbnails</span>
+            <div class="rate-card__price-row">
+              <span class="rate-card__amount">₹1,999</span>
+              <span class="rate-card__save">
+                <em>Save</em>
+                <strong>₹351</strong>
+              </span>
+            </div>
+            <p class="rate-card__note">₹399.80 per thumbnail</p>
+          </article>
+
+          <article class="rate-card rate-card--featured">
+            <span class="rate-card__badge">Best Value</span>
+            <span class="rate-card__label">10 Thumbnails</span>
+            <div class="rate-card__price-row">
+              <span class="rate-card__amount">₹3,799</span>
+              <span class="rate-card__save">
+                <em>Save</em>
+                <strong>₹901</strong>
+              </span>
+            </div>
+            <p class="rate-card__note">₹379.90 per thumbnail</p>
+          </article>
+        </div>
+
+        <ul class="rates-perks" aria-label="Included in every package">
+          <li>
+            <span class="rates-perks__icon" aria-hidden="true">✦</span>
+            <span>Premium Quality Designs</span>
+          </li>
+          <li>
+            <span class="rates-perks__icon" aria-hidden="true">⚡</span>
+            <span>Fast Delivery</span>
+          </li>
+          <li>
+            <span class="rates-perks__icon" aria-hidden="true">↻</span>
+            <span>1–2 Revisions (Included)</span>
+          </li>
+          <li>
+            <span class="rates-perks__icon" aria-hidden="true">🎮</span>
+            <span>Custom Designs for Gaming Creators</span>
+          </li>
+        </ul>
+
+        <div class="rates-cta">
+          <a href="#contact" class="btn btn--primary">
+            <span>DM Now To Book Your Thumbnail</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 08. CONTACT ===== -->
+    <section class="section contact-section" id="contact">
+      <div class="contact-box reveal">
+        <p class="contact-box__eyebrow">08 / START A PROJECT</p>
+        <h2 class="contact-box__title">
+          Let's Make Your Next Video Impossible To Ignore.
+        </h2>
+        <p class="contact-box__sub">
+          Have a video idea? Let's turn it into a thumbnail worth clicking.
+        </p>
+
+        <div class="contact-actions">
+          <a
+            href="https://wa.me/918401136623"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--primary contact-btn"
+            aria-label="Message Vishv Modi on WhatsApp"
           >
-        </div>
+            <span>WhatsApp</span>
+            <span class="contact-btn__meta">Fastest reply</span>
+          </a>
 
+          <a
+            href="mailto:mvishv6@gmail.com"
+            class="btn btn--ghost contact-btn"
+            aria-label="Email Vishv Modi at mvishv6@gmail.com"
+          >
+            <span>Email</span>
+            <span class="contact-btn__meta">mvishv6@gmail.com</span>
+          </a>
+
+          <a
+            href="https://www.instagram.com/vishvsfx/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--ghost contact-btn"
+            aria-label="Message Vishv Modi on Instagram"
+          >
+            <span>Instagram</span>
+            <span class="contact-btn__meta">@vishvsfx</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p class="footer__brand">Vishv Modi (VishvSFX) — YouTube &amp; Gaming Thumbnail Designer</p>
+    <a href="#home" class="footer__top">Back to top ↑</a>
+  </footer>
+
+  <!-- Floating Back To Top -->
+  <button type="button" id="backToTop" class="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <!-- Full-Screen Project Preview Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox__backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox__panel">
+      <header class="lightbox__header">
+        <div class="lightbox__meta">
+          <span class="lightbox__cat" id="lightboxCat"></span>
+          <h3 class="lightbox__title" id="lightboxTitle"></h3>
+        </div>
+        <div class="lightbox__controls">
+          <button type="button" class="lightbox__icon-btn" id="lightboxPrev" aria-label="Previous project">‹</button>
+          <button type="button" class="lightbox__icon-btn" id="lightboxNext" aria-label="Next project">›</button>
+          <button type="button" class="lightbox__icon-btn lightbox__close" id="lightboxClose" aria-label="Close preview">×</button>
+        </div>
+      </header>
+
+      <div class="lightbox__stage">
+        <img src="" alt="" id="lightboxImg">
       </div>
 
+      <div class="lightbox__footer">
+        <p class="lightbox__desc" id="lightboxDesc"></p>
+        <div class="lightbox__related" id="lightboxRelated">
+          <span class="lightbox__related-label">Related Designs</span>
+          <div class="lightbox__related-list" id="lightboxRelatedList"></div>
+        </div>
+      </div>
     </div>
-
-
-    <div class="hero__copy">
-
-      <p class="hero__eyebrow">
-        Portfolio / 2026
-      </p>
-
-      <h1 class="hero__title">
-        <span class="hero__title-line">
-          MAKE THEM
-        </span>
-
-        <span class="hero__title-line hero__title-line--accent">
-          CLICK.
-        </span>
-      </h1>
-
-      <p class="hero__role">
-        Thumbnail Designer 
-      </p>
-
-      <p class="hero__tagline">
-        Hi, I'm <strong>Vishv Modi</strong> — I design thumbnails that stop
-        the scroll and earn the click, without lying to the viewer.
-      </p>
-
-      <div class="hero__actions">
-
-        <a href="#work" class="btn btn--primary">
-          See the work
-        </a>
-
-        <a href="#contact" class="btn btn--ghost">
-          Start a project
-        </a>
-
-      </div>
-
-
-      <!--<div class="hero__stats">
-
-        <div class="stat">
-          <span class="stat__num">240+</span>
-          <span class="stat__label">
-            Thumbnails shipped
-          </span>
-        </div>
-
-        <div class="stat">
-          <span class="stat__num">38%</span>
-          <span class="stat__label">
-            Avg. CTR lift
-          </span>
-        </div>
-
-        <div class="stat">
-          <span class="stat__num">15</span>
-          <span class="stat__label">
-            Channels served
-          </span>
-        </div>
-
-      </div> -->
-
-    </div>
-
   </div>
 
-<br>
-<br>
-<br>
-<br>
-
-  <!-- MARQUEE -->
-  <div class="hero__marquee" aria-hidden="true">
-
-    <div class="hero__marquee-track">
-
-      <span>THUMBNAIL DESIGN</span>
-      <span>•</span>
-
-      <span>CHANNEL ART</span>
-      <span>•</span>
-
-      <span>RETOUCHING</span>
-      <span>•</span>
-
-      <span>THUMBNAIL DESIGN</span>
-      <span>•</span>
-
-      <span>CHANNEL ART</span>
-      <span>•</span>
-
-      <span>RETOUCHING</span>
-      <span>•</span>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-
-<!-- ===== ABOUT ===== -->
-<section class="intro" id="about">
-
-  <p class="intro__line">
-
-    Three seconds is all a thumbnail gets.
-    I spend the other
-    <span>
-      23 hours and 59 minutes and 57 seconds
-    </span>
-    making sure those three land.
-
-  </p>
-
-</section>
-
-
-
-<!-- ===== TOOLS ===== -->
-<section class="section" id="tools">
-
-  <div class="section__head">
-
-    <span class="section__index">
-      01
-    </span>
-
-    <h2 class="section__title">
-      Toolkit
-    </h2>
-
-    <div class="section__rule"></div>
-
-  </div>
-
-
-  <div class="tools-grid">
-
-
-    <!-- Photoshop -->
-    <div class="tool-chip">
-
-      <span
-        class="tool-chip__mark"
-        style="--c1:#31A8FF;--c2:#0038FF"
-      >
-        Ps
-      </span>
-
-      <span class="tool-chip__name">
-        Photoshop
-      </span>
-
-    </div>
-
-
-    <!-- After Effects -->
-    <div class="tool-chip">
-
-      <span
-        class="tool-chip__mark"
-        style="--c1:#9999FF;--c2:#00005B"
-      >
-        Ae
-      </span>
-
-      <span class="tool-chip__name">
-        After Effects
-      </span>
-
-    </div>
-
-
-    <!-- Premiere -->
-    <div class="tool-chip">
-
-      <span
-        class="tool-chip__mark"
-        style="--c1:#FF61F6;--c2:#9146FF"
-      >
-        Pr
-      </span>
-
-      <span class="tool-chip__name">
-        Premiere
-      </span>
-
-    </div>
-
-
-    <!-- ChatGPT -->
-    <div class="tool-chip">
-
-      <span
-        class="tool-chip__mark"
-        style="--c1:#10A37F;--c2:#0B6B57"
-      >
-        GPT
-      </span>
-
-      <span class="tool-chip__name">
-        ChatGPT
-      </span>
-
-    </div>
-
-
-    <!-- Gemini -->
-    <div class="tool-chip">
-
-      <span
-        class="tool-chip__mark"
-        style="--c1:#8AB4F8;--c2:#4285F4"
-      >
-        Ge
-      </span>
-
-      <span class="tool-chip__name">
-        Gemini
-      </span>
-
-    </div>
-
-
-  </div>
-
-</section>
-
-
-
-<!-- ===== PORTFOLIO / WORK ===== -->
-<section class="section" id="work">
-
-  <div class="section__head">
-
-    <span class="section__index">
-      02
-    </span>
-
-    <h2 class="section__title">
-      Selected Work
-    </h2>
-
-    <div class="section__rule"></div>
-
-  </div>
-
-
-  <p class="section__sub">
-    A selection of thumbnails I've designed.
-  </p>
-
-
-  <!-- THUMBNAIL GRID -->
-  <div class="work-grid" id="workGrid">
-
-
-    <!-- Thumbnail 1 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="black myth wukong 2.jpg"
-          alt="Thumbnail design 1"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-
-      </div>
-        <h3>Black Myth Wukong</h3>
-    </article>
-
-
-    <!-- Thumbnail 2 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="thumb1.jpg"
-          alt="Thumbnail design 2"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-
-      </div>
-        <h3>Ghost of Tshushima</h3>
-    </article>
-
-
-    <!-- Thumbnail 3 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="thumb4.jpg"
-          alt="Thumbnail design 3"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>Minecraft Horror</h3>
-    </article>
-
-
-    <!-- Thumbnail 4 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="thumb5.jpg"
-          alt="Thumbnail design 4"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>Valorant </h3>
-    </article>
-
-
-    <!-- Thumbnail 5 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="RDR2 new 4k quality.jpg"
-          alt="Thumbnail design 5"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>Red Dead Redemption 2</h3>
-    </article>
-
- <!-- Thumbnail 5 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="GTA 6.jpg"
-          alt="Thumbnail design 5"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>GTA VI</h3>
-    </article>
-
-    <!-- Thumbnail 6 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="gta5 heist.jpg"
-          alt="Thumbnail design 5"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>GTA V Heist Live </h3>
-    </article>
-
-     <!-- Thumbnail 7 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="Birthday live stream.jpg"
-          alt="Thumbnail design 5"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>GTA V Heist Live </h3>
-    </article>
-
-         <!-- Thumbnail 7 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="Ganesh Chaturthi 3k.jpg"
-          alt="Thumbnail design 5"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>Ganesh Chaturthi </h3>
-    </article>
-
-         <!-- Thumbnail 7 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="gta v bank looting 2.jpg"
-          alt="Thumbnail design 5"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>GTA V Bank Robbery </h3>
-    </article>
-
-             <!-- Thumbnail 8 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="granny balloon escape2.jpg"
-          alt="Thumbnail design 5"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>Granny Chapter 3 </h3>
-    </article>
-
-                 <!-- Thumbnail 9 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="gta v looting bank for gta 6 final.jpg"
-          alt="Thumbnail design 5"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>GTA V + GTA VI </h3>
-    </article>
-
-             <!-- Thumbnail 10 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="wuchang live final polished 4k non gradient.jpg"
-          alt="Thumbnail design 5"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>Wuchang: The Fallen Feathers </h3>
-    </article>
-
-             <!-- Thumbnail 11 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="God of war variation2 4k gradient.jpg"
-          alt="Thumbnail design 5"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>God Of War  </h3>
-    </article>
-
-         <!-- Thumbnail 12 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="last of us gradient2.jpg"
-          alt="Thumbnail design 5"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>The Last Of Us I  </h3>
-    </article>
-
-             <!-- Thumbnail 13 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="last of us 4 gradient.jpg"
-          alt="Thumbnail design 5"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>The Last Of Us I  </h3>
-    </article>
-             <!-- Thumbnail 14 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="COD MW4 1.jpg"
-          alt="Thumbnail design 5"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>COD MW4  </h3>
-    </article>
-
-                 <!-- Thumbnail 15 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="COD MW4 3.jpg"
-          alt="Thumbnail design 5"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>COD MW4   </h3>
-    </article>
-
-                 <!-- Thumbnail 16 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="rdr2 2 4k gradient.jpg"
-          alt="Thumbnail design 5"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>RDR2 but its CHAOS  </h3>
-    </article>
-
-                   <!-- Thumbnail 17 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="chill stream 4k.jpg"
-          alt="Thumbnail design 5"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>Chill Stream  </h3>
-    </article>
-
-                    <!-- Thumbnail 18 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="phantom blade 4k improved.jpg"
-          alt="Thumbnail design 5"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>Phantom Blade  </h3>
-    </article>
-
-                    <!-- Thumbnail 19 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="Resident Evil Requiem1 4k.jpg"
-          alt="Thumbnail design 5"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>Resident Evil  </h3>
-    </article>
-
-                    <!-- Thumbnail 20 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="Resident Evil Requiem2 4k.jpg"
-          alt="Thumbnail design 5"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>Resident Evil  </h3>
-    </article>
-    
-      </div>
-
-    
-  
-    </article>
-
-
-  </div>
-
-</section>
-
-<section class="section" id="work">
-
-  <div class="section__head">
-
-    <span class="section__index">
-      02
-    </span>
-
-    <h2 class="section__title">
-      Work with creators
-    </h2>
-
-    <div class="section__rule"></div>
-
-  </div>
-
-
-  <p class="section__sub">
-    Creators for whom I've designed thumbnails.
-  </p>
-
-
-  <!-- THUMBNAIL GRID -->
-  <div class="work-grid" id="workGrid">
-
-
-    <!-- Thumbnail 1 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="sabrina 1.jpg"
-          alt="Thumbnail design 1"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-
-      </div>
-        <h3>Sabrina Gaming</h3>
-    </article>
-
-
-    <!-- Thumbnail 2 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="thumb2.jpg"
-          alt="Thumbnail design 2"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-
-      </div>
-        <h3>NixyExE</h3>
-    </article>
-
-
-    <!-- Thumbnail 3 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="thumb7.jpg"
-          alt="Thumbnail design 3"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-
-      </div>
-        <h3>Bittu X Live</h3>
-    </article>
-
-
-    <!-- Thumbnail 4 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="Lavenizz.jpg"
-          alt="Thumbnail design 4"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-
-      </div>
-        <h3>Lavenizz </h3>
-    </article>  
-
-    <!-- Thumbnail 5 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="kapable gaming.jpg"
-          alt="Thumbnail design 4"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-
-      </div>
-        <h3>Kapable Gaming </h3>
-    
-    </article>
-     <!-- Thumbnail 6 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="rules haryanvi BMW reworked 2.jpg"
-          alt="Thumbnail design 4"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-
-      </div>
-        <h3>Rules Haryanvi</h3>
-    </article> 
-
-    <!-- Thumbnail 7 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="divya valo.jpg"
-          alt="Thumbnail design 4"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-
-      </div>
-        <h3>DivyaXE</h3>
-    </article> 
-
-    <!-- Thumbnail 8 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="kapable gaming Bhangarh.png"
-          alt="Thumbnail design 4"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-
-      </div>
-        <h3>Kapable Gaming</h3>
-    </article> 
-
-        <!-- Thumbnail 8 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="maomaoyt aesthetic thumbnail2.jpg"
-          alt="maomaoyt thumbnail1.jpg"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-
-      </div>
-        <h3>MaomaoYT</h3>
-    </article> 
-
-        <!-- Thumbnail 9 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="maomaoyt aesthetic thumbnail.jpg"
-          alt="maomaoyt thumbnail1.jpg"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-
-      </div>
-        <h3>MaomaoYT</h3>
-    </article> 
-
-    <!-- Thumbnail 9 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="ayushi sekiro 4k without watermark.jpg"
-          alt="AayushiVerse thumbnail1.jpg"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-
-      </div>
-        <h3>AayushiVerse</h3>
-    </article> 
-
-                   <!-- Thumbnail 17 -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="biryani spices 4k.jpg"
-          alt="Thumbnail design 5"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>Reaction Thumbnail  </h3>
-    </article>
-
-                       <!-- Thumbnail  -->
-    <article class="thumb">
-
-      <div class="thumb__frame">
-
-        <img
-          src="c wheat cod mw 4 4k.jpg"
-          alt="Thumbnail design 5"
-          style="width:100%;height:100%;object-fit:cover;display:block;"
-        >
-        
-      </div>
-      <h3>c-wheatonceagain  </h3>
-    </article>
-
-    
-      </div>
-
-    </article>
-
-
-  </div>
-
-</section>
-
-<section class="section" id="testimonials">
-
-  <div class="section__head">
-    <span class="section__index">03</span>
-    <h2 class="section__title">What Creators Say</h2>
-    <div class="section__rule"></div>
-  </div>
-
-  <p class="section__sub">
-    A few words from creators I've designed thumbnails for.
-  </p>
-
-  <div class="testi-grid">
-
-     <!-- Card 1 -->
-      <!-- comment start
-    <article class="testi-card">
-      <p class="testi-card__text">
-        "Vishv completely changed my CTR. My views doubled within two weeks of switching to his thumbnails."
-      </p>
-      <div class="testi-card__author">
-        <img src="default pfp.png" alt="Sabrina Gaming" class="testi-card__avatar">
-        <div class="testi-card__meta">
-          <a href="https://www.instagram.com/vishvsfx/" target="_blank" rel="noopener noreferrer" class="testi-card__name">Sabrina Gaming</a>
-          <span class="testi-card__role">Live streamer</span>
-        </div>
-      </div>
-    </article> 
-     comment end -->
-
-    <!-- Card 2 -->
-     <!--comment start 
-    <article class="testi-card">
-      <p class="testi-card__text">
-        "Fast turnaround, insane detail, and every thumbnail actually matches the video. No clickbait, just good design."
-      </p>
-      <div class="testi-card__author">
-        <img src="default pfp.png" alt="NixyExE" class="testi-card__avatar">
-        <div class="testi-card__meta">
-          <a href="https://www.instagram.com/vishvsfx/" target="_blank" rel="noopener noreferrer" class="testi-card__name">NixyExE</a>
-          <span class="testi-card__role">Gaming Creator</span>
-        </div>
-      </div>
-    </article>
-    comment end -->
-    <!-- Card 3 -->
-     <!-- comment start
-    <article class="testi-card">
-      <p class="testi-card__text">
-        "Best thumbnail guy I've worked with. He gets the story of the video in one glance and sells it perfectly."
-      </p>
-      <div class="testi-card__author">
-        <img src="default pfp.png" alt="Bittu X Live" class="testi-card__avatar">
-        <div class="testi-card__meta">
-          <a href="https://www.instagram.com/vishvsfx/" target="_blank" rel="noopener noreferrer" class="testi-card__name">Bittu X Live</a>
-          <span class="testi-card__role">Live Streamer</span>
-        </div>
-      </div>
-    </article>
-      comment end -->
-
-    <!-- Card 4 -->
-     <!-- comment start
-    <article class="testi-card">
-      <p class="testi-card__text">
-        "My impressions click-through rate jumped almost 40% the month I switched. Worth every rupee."
-      </p>
-      <div class="testi-card__author">
-        <img src="default pfp.png" alt="Lavenizz" class="testi-card__avatar">
-        <div class="testi-card__meta">
-          <a href="https://www.instagram.com/vishvsfx/" target="_blank" rel="noopener noreferrer" class="testi-card__name">Lavenizz</a>
-          <span class="testi-card__role">Content Creator</span>
-        </div>
-      </div>
-    </article>
-    comment end -->
-    <!-- Card 5 -->
-    <article class="testi-card">
-      <p class="testi-card__text">
-        "Had a really great experience . The thumbnail turned out absolutely awesome and way better than I expected. The design is clean, eye-catching, and perfect for my gaming content. Really happy with the result and definitely recommend their work! 🔥🎮."
-      </p>
-      <div class="testi-card__author">
-        <img src="default pfp.png" alt="Ghost of Tsushima channel" class="testi-card__avatar">
-        <div class="testi-card__meta">
-          <a href="https://youtube.com/@kapablegaming?si=xnCeAig030LSRdQd" target="_blank" rel="noopener noreferrer" class="testi-card__name">Kapable Gaming</a>
-          <span class="testi-card__role">Gaming Creator & Live Streamer</span>
-        </div>
-      </div>
-    </article>
-
-    <!-- Card 6 -->
-    <article class="testi-card">
-      <p class="testi-card__text">
-        "bro u r professional of this field, u better know what people like, what they click more, what they find attractive."
-      </p>
-      <div class="testi-card__author">
-        <img src="default pfp.png" alt="Ghost of Tsushima channel" class="testi-card__avatar">
-        <div class="testi-card__meta">
-          <a href="https://youtube.com/@rulesharyanvi?si=NoHU-rh45KBNufCo" target="_blank" rel="noopener noreferrer" class="testi-card__name">Rules Haryanvi</a>
-          <span class="testi-card__role">Gaming Creator</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="testi-card">
-      <p class="testi-card__text">
-        "Honestly, the edit is clean, crisp, and high quality!✨ He really knows how to blend the streamer's vibe with game art seamlessly. Highly recommended if you want your stream thumbnails to stand out!🤩."
-      </p>
-      <div class="testi-card__author">
-        <img src="default pfp.png" alt="Ghost of Tsushima channel" class="testi-card__avatar">
-        <div class="testi-card__meta">
-          <a href="https://youtube.com/@rulesharyanvi?si=NoHU-rh45KBNufCo" target="_blank" rel="noopener noreferrer" class="testi-card__name">DivyaXE</a>
-          <span class="testi-card__role">Gaming Creator</span>
-        </div>
-      </div>
-    </article>
-    
-  </div>
-
-</section>
-
-
-<!-- ===== CTR PROOF (SINGLE BIG BEFORE/AFTER DRAG SLIDER) ===== -->
-<section class="section" id="ctr-proof">
-
-  <div class="section__head">
-    <span class="section__index">04</span>
-    <h2 class="section__title">Before &amp; After</h2>
-    <div class="section__rule"></div>
-  </div>
-
-  <p class="section__sub">
-    Drag the handle — slide left to reveal the after thumbnail, slide right to reveal the before. Replace "before.jpg" with your own raw/original thumbnail.
-  </p>
-
-  <div class="ctr-compare">
-
-    <div
-      class="ctr-compare__frame"
-      id="ctrFrame"
-      style="--pos: 50%;"
-      role="slider"
-      tabindex="0"
-      aria-label="Drag to compare before and after thumbnail"
-      aria-valuemin="0"
-      aria-valuemax="100"
-      aria-valuenow="50"
-    >
-
-      <img class="ctr-compare__img ctr-compare__img--after" src="1 after.jpg" alt="Redesigned thumbnail after">
-      <img class="ctr-compare__img ctr-compare__img--before" src="1 before.jpg" alt="Original thumbnail before redesign">
-
-      <span class="ctr-compare__label ctr-compare__label--before">Before</span>
-      <span class="ctr-compare__label ctr-compare__label--after">After</span>
-
-      <div class="ctr-compare__handle" aria-hidden="true">
-        <span class="ctr-compare__handle-btn">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M14 6l-6 6 6 6M10 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-      </div>
-
-    </div>
-
-    
-
-  </div>
-
-</section>
-
-
-
-
-
-
-
-
-<!-- ===== CONTACT / CTA ===== -->
-<section class="cta" id="contact">
-
-  <div class="cta__inner">
-
-    <p class="cta__eyebrow">
-      Let's work together
-    </p>
-
-    <h2 class="cta__title">
-      Got a video that<br>
-      needs a click?
-    </h2>
-
-    <p class="cta__sub">
-      Contact if you want
-      Clickable & Clean thumbnails. 
-    </p>
-
-
-    <div class="cta__actions">
-
-  <div class="cta__socials">
-
-    <!-- Gmail -->
-    <a
-      href="mailto:mvishv6@gmail.com"
-      class="cta__social"
-      aria-label="Email Vishv"
-    >
-      Gmail
-    </a>
-
-    <!-- Instagram -->
-    <a
-      href="https://www.instagram.com/vishvsfx/"
-      class="cta__social"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Open Vishv's Instagram"
-    >
-      Instagram
-    </a>
-
-    <!-- WhatsApp -->
-    <a
-      href="https://wa.me/8401136623"
-      class="cta__social"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat with Vishv on WhatsApp"
-    >
-      WhatsApp
-    </a>
-
-  </div>
-
-</div>
-
-  </div>
-
-</section>
-
-
-</main>
-
-
-
-<!-- ===== FOOTER ===== -->
-<footer class="footer">
-<!-- 
-   <a href="#top" class="footer__top">
-    <button>Back to top ↑</button>
-  
- </a>
--->
-</footer>
-<button id="backToTop" class="back-to-top" aria-label="Back to top">
-  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>
-</button>
-
-
-<script src="script.js"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>
