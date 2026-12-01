@@ -82,39 +82,11 @@ const PERSONAL_WORK = [
     desc: 'Sharp rim lighting and blade motion emphasis for fast-paced combat videos.'
   },
   {
-    src: 'thumb6.jpg',
-    title: 'RDR2 Live',
-    category: 'action',
-    sub: 'Live Gameplay',
-    desc: 'Stream-ready Red Dead Redemption 2 visual built for instant feed recognition.'
-  },
-  {
-    src: 'GTA 6.jpg',
-    title: 'GTA VI Concept',
-    category: 'gta',
-    sub: 'Grand Theft Auto',
-    desc: 'Vibrant Vice-inspired sunset grading with crisp foreground framing.'
-  },
-  {
     src: 'gta5 heist.jpg',
     title: 'GTA V Heist Live',
     category: 'gta',
     sub: 'Heist Stream',
     desc: 'Action-focused heist packaging built to convey stakes and team energy.'
-  },
-  {
-    src: 'gta v bank looting 2.jpg',
-    title: 'GTA V Bank Robbery',
-    category: 'gta',
-    sub: 'Heist Gameplay',
-    desc: 'Strong focal contrast on vault action and bold visual storytelling.'
-  },
-  {
-    src: 'gta v looting bank for gta 6 final.jpg',
-    title: 'GTA V + GTA VI Crossover',
-    category: 'gta',
-    sub: 'Feature Concept',
-    desc: 'Dual-era GTA visual pairing high-contrast lighting with clean composition.'
   },
   {
     src: 'Resident Evil Requiem1 4k.jpg',
@@ -185,13 +157,6 @@ const PERSONAL_WORK = [
     category: 'other',
     sub: 'Livestream',
     desc: 'Atmospheric evening stream visual balancing cozy lighting and clean focus.'
-  },
-  {
-    src: 'storymode.png',
-    title: 'Storymode Game',
-    category: 'other',
-    sub: 'Story Gameplay',
-    desc: 'Narrative-driven gaming thumbnail composed for clarity across feed sizes.'
   }
 ];
 
@@ -306,7 +271,9 @@ const CREATOR_WORK = [
 
   const allWallThumbs = [...PERSONAL_WORK, ...CREATOR_WORK];
   const COLUMN_COUNT = 7;
-  const TILES_PER_SET = 6;
+  // Enough tiles for one set to be taller than a column, so the loop has no gaps
+  const tileHeight = (wallPlane.offsetWidth / COLUMN_COUNT) * (9 / 16);
+  const TILES_PER_SET = Math.max(6, Math.ceil(wallPlane.offsetHeight / tileHeight));
   const columns = [];
 
   function createTile(item) {
@@ -1049,28 +1016,3 @@ const CREATOR_WORK = [
     });
   }
 })();
-
-const track = document.getElementById("wallTrack");
-
-// Your existing thumbnail images
-const thumbnails = [
-  "images/thumb1.jpg",
-  "images/thumb2.jpg",
-  "images/thumb3.jpg",
-  "images/thumb4.jpg",
-  "images/thumb5.jpg",
-  "images/thumb6.jpg"
-];
-
-function createGrid() {
-  const createImages = () => thumbnails.map(src => {
-    const img = document.createElement("img");
-    img.src = src;
-    img.alt = "";
-    return img;
-  });
-
-  track.append(...createImages(), ...createImages());
-}
-
-createGrid();
