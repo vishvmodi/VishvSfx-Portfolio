@@ -1049,3 +1049,28 @@ const CREATOR_WORK = [
     });
   }
 })();
+
+const track = document.getElementById("wallTrack");
+
+// Your existing thumbnail images
+const thumbnails = [
+  "images/thumb1.jpg",
+  "images/thumb2.jpg",
+  "images/thumb3.jpg",
+  "images/thumb4.jpg",
+  "images/thumb5.jpg",
+  "images/thumb6.jpg"
+];
+
+function createGrid() {
+  const createImages = () => thumbnails.map(src => {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "";
+    return img;
+  });
+
+  track.append(...createImages(), ...createImages());
+}
+
+createGrid();
