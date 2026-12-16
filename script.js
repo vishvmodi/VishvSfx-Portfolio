@@ -1,269 +1,14 @@
 /* ============================================
-   VISHV MODI — 3D THUMBNAIL STUDIO PORTFOLIO
+   VISHVSFX — PORTFOLIO INTERACTIONS & LOGIC
+   (Add or edit thumbnails in thumbnails-data.js)
    ============================================ */
 
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-const isTouchDevice = () => window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
+const isTouchDevice = () =>
+  window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
 
 // ============================================
-// AUTHENTIC PORTFOLIO CATALOGS (SEPARATED)
-// ============================================
-const CATEGORY_LABELS = {
-  gta: 'GTA V',
-  horror: 'Horror Gaming',
-  minecraft: 'Minecraft',
-  action: 'Action & Adventure',
-  other: 'Other Gaming'
-};
-
-// 01. Vishv's Personal & Showcase Work
-const PERSONAL_WORK = [
-  {
-    src: 'black myth wukong 2.jpg',
-    title: 'Black Myth: Wukong',
-    category: 'action',
-    sub: 'Action RPG',
-    desc: 'Dramatic boss-scale framing with warm ember highlights and crisp subject separation.'
-  },
-  {
-    src: 'thumb1.jpg',
-    title: 'Ghost of Tsushima',
-    category: 'action',
-    sub: 'Samurai Adventure',
-    desc: 'Cinematic swordplay silhouette balanced with high-contrast atmospheric grading.'
-  },
-  {
-    src: 'RDR2 new 4k quality.jpg',
-    title: 'Red Dead Redemption 2',
-    category: 'action',
-    sub: 'Story Campaign',
-    desc: 'Western key-art composition built around strong focal lighting and clean readability.'
-  },
-  {
-    src: 'God of war variation2 4k gradient.jpg',
-    title: 'God of War',
-    category: 'action',
-    sub: 'Mythic Action',
-    desc: 'Bold warm-to-cool contrast highlighting character intensity at small feed sizes.'
-  },
-  {
-    src: 'wuchang live final polished 4k non gradient.jpg',
-    title: 'Wuchang: Fallen Feathers',
-    category: 'action',
-    sub: 'Action Stream',
-    desc: 'High-clarity dark fantasy key visual with balanced foreground lighting.'
-  },
-  {
-    src: 'last of us gradient2.jpg',
-    title: 'The Last of Us Part I',
-    category: 'action',
-    sub: 'Story Series',
-    desc: 'Moody narrative portrait with atmospheric color separation.'
-  },
-  {
-    src: 'last of us 4 gradient.jpg',
-    title: 'The Last of Us — Alternate',
-    category: 'action',
-    sub: 'Story Series',
-    desc: 'Alternate dramatic framing focused on emotional tension and survival mood.'
-  },
-  {
-    src: 'rdr2 2 4k gradient.jpg',
-    title: 'RDR2 Chaos',
-    category: 'action',
-    sub: 'Chaotic Gameplay',
-    desc: 'High-energy action composition designed to communicate mayhem at a glance.'
-  },
-  {
-    src: 'phantom blade 4k improved.jpg',
-    title: 'Phantom Blade',
-    category: 'action',
-    sub: 'Action Showcase',
-    desc: 'Sharp rim lighting and blade motion emphasis for fast-paced combat videos.'
-  },
-  {
-    src: 'gta5 heist.jpg',
-    title: 'GTA V Heist Live',
-    category: 'gta',
-    sub: 'Heist Stream',
-    desc: 'Action-focused heist packaging built to convey stakes and team energy.'
-  },
-  {
-    src: 'Resident Evil Requiem1 4k.jpg',
-    title: 'Resident Evil Requiem',
-    category: 'horror',
-    sub: 'Survival Horror',
-    desc: 'Tense horror lighting with controlled shadow depth and eerie focal contrast.'
-  },
-  {
-    src: 'Resident Evil Requiem2 4k.jpg',
-    title: 'Resident Evil Requiem — Alt',
-    category: 'horror',
-    sub: 'Survival Horror',
-    desc: 'Alternate horror composition emphasizing dread and atmospheric fog.'
-  },
-  {
-    src: 'granny balloon escape2.jpg',
-    title: 'Granny Chapter 3 Escape',
-    category: 'horror',
-    sub: 'Indie Horror',
-    desc: 'Clear horror escape storytelling designed to stand out on mobile feeds.'
-  },
-  {
-    src: 'thumb4.jpg',
-    title: 'Minecraft Horror',
-    category: 'minecraft',
-    sub: 'Minecraft Survival',
-    desc: 'Dark Minecraft horror composition pairing glowing threat cues with strong depth.'
-  },
-  {
-    src: 'thumb5.jpg',
-    title: 'Valorant Live',
-    category: 'other',
-    sub: 'Tactical Shooter',
-    desc: 'Crisp agent framing and high-impact shooter color balance.'
-  },
-  {
-    src: 'COD MW4 1.jpg',
-    title: 'COD MW4 Concept',
-    category: 'other',
-    sub: 'FPS Action',
-    desc: 'Tactical military grading with punchy rim lights and clear focal subject.'
-  },
-  {
-    src: 'COD MW4 3.jpg',
-    title: 'COD MW4 — Variation',
-    category: 'other',
-    sub: 'FPS Action',
-    desc: 'Alternate Call of Duty composition balancing smoke, sparks, and character detail.'
-  },
-  {
-    src: 'Birthday live stream.jpg',
-    title: 'Birthday Live Stream',
-    category: 'other',
-    sub: 'Special Livestream',
-    desc: 'Celebratory stream packaging with warm highlights and expressive framing.'
-  },
-  {
-    src: 'Ganesh Chaturthi 3k.jpg',
-    title: 'Ganesh Chaturthi Special',
-    category: 'other',
-    sub: 'Festive Stream',
-    desc: 'Rich festive gold and ember palette crafted for a special livestream event.'
-  },
-  {
-    src: 'chill stream 4k.jpg',
-    title: 'Chill Stream',
-    category: 'other',
-    sub: 'Livestream',
-    desc: 'Atmospheric evening stream visual balancing cozy lighting and clean focus.'
-  }
-];
-
-// 02. Client & Creator Commissions
-const CREATOR_WORK = [
-  {
-    src: 'sabrina 1.jpg',
-    title: 'Sabrina Gaming',
-    category: 'other',
-    sub: 'Creator Thumbnail',
-    desc: 'Custom thumbnail designed for Sabrina Gaming with expressive lighting and clean framing.'
-  },
-  {
-    src: 'thumb2.jpg',
-    title: 'NixyExE',
-    category: 'other',
-    sub: 'Live Stream',
-    desc: 'Stream thumbnail crafted for NixyExE with bold contrast and instant feed readability.'
-  },
-  {
-    src: 'thumb7.jpg',
-    title: 'Bittu X Live',
-    category: 'other',
-    sub: 'Free Fire Guild Test',
-    desc: 'Competitive gaming stream visual built for Bittu X Live.'
-  },
-  {
-    src: 'Lavenizz.jpg',
-    title: 'Lavenizz',
-    category: 'other',
-    sub: 'Creator Thumbnail',
-    desc: 'Creator thumbnail focused on clean retouching and expressive subject lighting.'
-  },
-  {
-    src: 'kapable gaming.jpg',
-    title: 'Kapable Gaming',
-    category: 'other',
-    sub: 'Gaming Stream',
-    desc: 'Stream thumbnail crafted for Kapable Gaming with sharp cutouts and vibrant lighting.'
-  },
-  {
-    src: 'kapable gaming Bhangarh.png',
-    title: 'Kapable Gaming — Bhangarh',
-    category: 'horror',
-    sub: 'Horror Stream',
-    desc: 'Haunted location horror thumbnail blending creator reaction with eerie atmosphere.'
-  },
-  {
-    src: 'rules haryanvi BMW reworked 2.jpg',
-    title: 'Rules Haryanvi',
-    category: 'gta',
-    sub: 'GTA V Automotive',
-    desc: 'Custom automotive GTA V thumbnail designed for creator Rules Haryanvi.'
-  },
-  {
-    src: 'divya valo.jpg',
-    title: 'DivyaXE',
-    category: 'other',
-    sub: 'Valorant Stream',
-    desc: 'Designed for DivyaXE, blending streamer personality seamlessly with Valorant key art.'
-  },
-  {
-    src: 'maomaoyt aesthetic thumbnail2.jpg',
-    title: 'MaomaoYT — Feature',
-    category: 'other',
-    sub: 'Aesthetic Thumbnail',
-    desc: 'Stylized aesthetic gaming thumbnail designed for MaomaoYT.'
-  },
-  {
-    src: 'maomaoyt aesthetic thumbnail.jpg',
-    title: 'MaomaoYT — Concept',
-    category: 'other',
-    sub: 'Aesthetic Thumbnail',
-    desc: 'Clean visual hierarchy and soft color polish for MaomaoYT.'
-  },
-  {
-    src: 'maomaoyt thumbnail1.jpg',
-    title: 'MaomaoYT — Showcase',
-    category: 'other',
-    sub: 'Creator Thumbnail',
-    desc: 'Featured thumbnail collaboration designed for MaomaoYT.'
-  },
-  {
-    src: 'ayushi sekiro 4k without watermark.jpg',
-    title: 'AayushiVerse',
-    category: 'action',
-    sub: 'Sekiro Gameplay',
-    desc: 'Designed for AayushiVerse, blending creator expression with Sekiro combat atmosphere.'
-  },
-  {
-    src: 'c wheat cod mw 4 4k.jpg',
-    title: 'c-wheatonceagain',
-    category: 'other',
-    sub: 'COD MW4',
-    desc: 'Custom FPS thumbnail created for creator c-wheatonceagain.'
-  },
-  {
-    src: 'biryani spices 4k.jpg',
-    title: 'Reaction Thumbnail',
-    category: 'other',
-    sub: 'Creator Reaction',
-    desc: 'Expressive reaction retouching with crisp subject separation and color pop.'
-  }
-];
-
-// ============================================
-// MOVING 3D BACKGROUND THUMBNAIL WALL
+// MOVING 3D BACKGROUND THUMBNAIL GRID
 // ============================================
 (function initThumbnailWall() {
   const wallPlane = document.getElementById('wallPlane');
@@ -271,9 +16,13 @@ const CREATOR_WORK = [
 
   const allWallThumbs = [...PERSONAL_WORK, ...CREATOR_WORK];
   const COLUMN_COUNT = 7;
-  // Enough tiles for one set to be taller than a column, so the loop has no gaps
-  const tileHeight = (wallPlane.offsetWidth / COLUMN_COUNT) * (9 / 16);
-  const TILES_PER_SET = Math.max(6, Math.ceil(wallPlane.offsetHeight / tileHeight));
+  const planeWidth = wallPlane.offsetWidth || window.innerWidth * 1.56;
+  const planeHeight = wallPlane.offsetHeight || window.innerHeight * 1.68;
+  const tileHeight = (planeWidth / COLUMN_COUNT) * (9 / 16);
+  const TILES_PER_SET =
+    tileHeight > 0 && Number.isFinite(planeHeight / tileHeight)
+      ? Math.max(6, Math.ceil(planeHeight / tileHeight))
+      : 8;
   const columns = [];
 
   function createTile(item) {
@@ -319,14 +68,14 @@ const CREATOR_WORK = [
       setHeight: 0,
       offset: 0,
       dir: c % 2 === 0 ? -1 : 1,
-      baseSpeed: 14 + (c % 3) * 4,
+      baseSpeed: 16 + (c % 3) * 4,
       phase: (c * 0.17) % 1
     });
   }
 
   function measureColumns(resetOffset) {
     columns.forEach((col) => {
-      const h = col.setA.getBoundingClientRect().height;
+      const h = col.setA.getBoundingClientRect().height || col.setA.offsetHeight;
       if (h > 0) {
         col.setHeight = h;
         if (resetOffset || col.offset === 0) {
@@ -337,6 +86,7 @@ const CREATOR_WORK = [
   }
 
   measureColumns(true);
+  window.addEventListener('load', () => measureColumns(false), { once: true });
 
   let resizeTimer = null;
   window.addEventListener('resize', () => {
@@ -368,7 +118,7 @@ const CREATOR_WORK = [
       const currentY = window.scrollY;
       const delta = Math.abs(currentY - lastScrollY);
       lastScrollY = currentY;
-      scrollBoost = Math.min(220, scrollBoost + delta * 1.3);
+      scrollBoost = Math.min(220, scrollBoost + delta * 1.2);
     },
     { passive: true }
   );
@@ -376,8 +126,12 @@ const CREATOR_WORK = [
   let rafId = null;
   let lastTime = performance.now();
 
+  function targetYClamp(v) {
+    return Math.max(-1, Math.min(1, v));
+  }
+
   function renderWall(now) {
-    if (document.hidden || reducedMotionQuery.matches) {
+    if (document.hidden) {
       rafId = null;
       return;
     }
@@ -385,9 +139,13 @@ const CREATOR_WORK = [
     const dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
 
+    if (columns.some((c) => !c.setHeight)) {
+      measureColumns(true);
+    }
+
     const lerp = 1 - Math.exp(-dt * 6);
     currentMouseX += (targetMouseX - currentMouseX) * lerp;
-    currentMouseY += (targetMouseY - currentMouseY) * lerp;
+    currentMouseY += (targetYClamp(targetMouseY) - currentMouseY) * lerp;
 
     const pointerScale = isTouchDevice() ? 0 : 1;
     const rotX = (15 - currentMouseY * 4 * pointerScale).toFixed(2);
@@ -411,43 +169,64 @@ const CREATOR_WORK = [
     rafId = requestAnimationFrame(renderWall);
   }
 
-  function syncWallMode() {
-    if (reducedMotionQuery.matches) {
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-      wallPlane.style.transform = 'rotateX(15deg) rotateY(-12deg) rotateZ(-4deg)';
-      columns.forEach((col) => {
-        col.track.style.transform = `translate3d(0, ${col.offset.toFixed(2)}px, 0)`;
-      });
-    } else if (!rafId && !document.hidden) {
+  function startWall() {
+    if (!rafId && !document.hidden) {
       lastTime = performance.now();
       rafId = requestAnimationFrame(renderWall);
     }
   }
 
-  syncWallMode();
+  startWall();
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) syncWallMode();
+    if (!document.hidden) startWall();
   });
-  if (typeof reducedMotionQuery.addEventListener === 'function') {
-    reducedMotionQuery.addEventListener('change', syncWallMode);
+})();
+
+// ============================================
+// PRELOADER & HERO ENTRANCE
+// ============================================
+(function initPageEntrance() {
+  const preloader = document.getElementById('preloader');
+  const yearEl = document.getElementById('copyrightYear');
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  function revealPage() {
+    document.body.classList.add('is-ready');
+    if (preloader) {
+      preloader.classList.add('is-done');
+    }
+  }
+
+  if (reducedMotionQuery.matches) {
+    revealPage();
+    return;
+  }
+
+  if (document.readyState === 'complete') {
+    setTimeout(revealPage, 220);
+  } else {
+    window.addEventListener('load', () => setTimeout(revealPage, 220), { once: true });
+    setTimeout(revealPage, 900);
   }
 })();
 
 // ============================================
-// NAVIGATION, PROGRESS BAR & MOBILE DRAWER
+// NAVIGATION, SCROLL PROGRESS & MOBILE DRAWER
 // ============================================
 (function initNavigation() {
   const nav = document.querySelector('.nav');
   const progressBar = document.getElementById('scrollProgress');
   const burger = document.getElementById('navBurger');
   const navLinks = document.getElementById('navLinks');
-  const links = navLinks ? Array.from(navLinks.querySelectorAll('a[href^="#"]')) : [];
-  const sections = links
-    .map((a) => document.querySelector(a.getAttribute('href')))
-    .filter(Boolean);
+  const links = navLinks ? Array.from(navLinks.querySelectorAll('a.nav__link')) : [];
+  const sectionMap = links
+    .map((link) => ({
+      link,
+      section: document.querySelector(link.getAttribute('href'))
+    }))
+    .filter((entry) => entry.section);
 
   if (burger && navLinks) {
     const closeMenu = (restoreFocus = false) => {
@@ -463,7 +242,7 @@ const CREATOR_WORK = [
       burger.setAttribute('aria-expanded', String(open));
     });
 
-    links.forEach((link) => {
+    navLinks.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => closeMenu(false));
     });
 
@@ -491,16 +270,16 @@ const CREATOR_WORK = [
     }
 
     const offset = scrollY + 180;
-    let activeId = sections[0] ? sections[0].id : '';
-    for (let i = 0; i < sections.length; i++) {
-      if (sections[i].offsetTop <= offset) {
-        activeId = sections[i].id;
+    let activeHref = sectionMap[0] ? sectionMap[0].link.getAttribute('href') : '#home';
+
+    for (let i = 0; i < sectionMap.length; i++) {
+      if (sectionMap[i].section.offsetTop <= offset) {
+        activeHref = sectionMap[i].link.getAttribute('href');
       }
     }
 
     links.forEach((link) => {
-      const isMatch = link.getAttribute('href') === `#${activeId}`;
-      link.classList.toggle('is-active', isMatch);
+      link.classList.toggle('is-active', link.getAttribute('href') === activeHref);
     });
   }
 
@@ -517,118 +296,68 @@ const CREATOR_WORK = [
 })();
 
 // ============================================
-// HERO 3D FLOATING CANVAS STAGE (SPRING PARALLAX)
+// HERO FLOATING THUMBNAILS SUBTLE PARALLAX
 // ============================================
-(function initHeroSpatial() {
-  const stage = document.getElementById('heroSpatial');
-  if (!stage) return;
-
-  const cards = Array.from(stage.querySelectorAll('.spatial-card')).map((el, idx) => ({
-    el,
-    depth: parseFloat(el.dataset.depth) || 1,
-    baseRx: parseFloat(el.dataset.rx) || 0,
-    baseRy: parseFloat(el.dataset.ry) || 0,
-    baseRz: parseFloat(el.dataset.rz) || 0,
-    phase: idx * 1.25
-  }));
+(function initHeroParallax() {
+  const floats = Array.from(document.querySelectorAll('.hero-float[data-parallax]'));
+  const hero = document.getElementById('home');
+  if (!floats.length || !hero) return;
 
   let targetX = 0;
   let targetY = 0;
-  let currentX = 0;
-  let currentY = 0;
-  let velX = 0;
-  let velY = 0;
+  let curX = 0;
+  let curY = 0;
   let rafId = null;
-  let lastTime = performance.now();
 
-  function setRestingTransforms() {
-    cards.forEach((c) => {
-      const z = Math.round((c.depth - 0.8) * 28);
-      c.el.style.transform =
-        `translate3d(0, 0, ${z}px) rotateX(${c.baseRx}deg) rotateY(${c.baseRy}deg) rotateZ(${c.baseRz}deg)`;
-    });
-  }
-
-  window.addEventListener(
-    'pointermove',
-    (e) => {
-      if (e.pointerType === 'touch' || isTouchDevice()) return;
-      targetX = (e.clientX / window.innerWidth) * 2 - 1;
-      targetY = (e.clientY / window.innerHeight) * 2 - 1;
-    },
-    { passive: true }
-  );
-
-  function animate(now) {
-    if (document.hidden || reducedMotionQuery.matches) {
-      setRestingTransforms();
+  function tick() {
+    if (document.hidden || reducedMotionQuery.matches || isTouchDevice()) {
+      floats.forEach((el) => {
+        el.style.marginLeft = '';
+        el.style.marginTop = '';
+      });
       rafId = null;
       return;
     }
 
-    const dt = Math.min((now - lastTime) / 1000, 0.05);
-    lastTime = now;
-    const t = now * 0.001;
+    curX += (targetX - curX) * 0.08;
+    curY += (targetY - curY) * 0.08;
 
-    const stiffness = 42;
-    const damping = 9;
-    const ax = (targetX - currentX) * stiffness - velX * damping;
-    const ay = (targetY - currentY) * stiffness - velY * damping;
-    velX += ax * dt;
-    velY += ay * dt;
-    currentX += velX * dt;
-    currentY += velY * dt;
+    floats.forEach((el) => {
+      const depth = parseFloat(el.dataset.parallax) || 12;
+      el.style.marginLeft = `${(curX * depth).toFixed(2)}px`;
+      el.style.marginTop = `${(curY * depth * 0.7).toFixed(2)}px`;
+    });
 
-    const pointerScale = isTouchDevice() ? 0 : 1;
-
-    for (let i = 0; i < cards.length; i++) {
-      const c = cards[i];
-      const floatY = Math.sin(t * 1.1 + c.phase) * 5 * (0.6 + c.depth * 0.25);
-      const floatX = Math.cos(t * 0.8 + c.phase) * 2.5;
-
-      const px = currentX * 14 * c.depth * pointerScale;
-      const py = currentY * 10 * c.depth * pointerScale;
-      const rx = c.baseRx - currentY * 4.5 * pointerScale;
-      const ry = c.baseRy + currentX * 5.5 * pointerScale;
-      const z = (c.depth - 0.8) * 28;
-
-      c.el.style.transform =
-        `translate3d(${(px + floatX).toFixed(2)}px, ${(py + floatY).toFixed(2)}px, ${z.toFixed(1)}px) ` +
-        `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${c.baseRz}deg)`;
-    }
-
-    rafId = requestAnimationFrame(animate);
-  }
-
-  function startOrStop() {
-    if (reducedMotionQuery.matches) {
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-      setRestingTransforms();
-    } else if (!rafId && !document.hidden) {
-      lastTime = performance.now();
-      rafId = requestAnimationFrame(animate);
+    if (Math.abs(targetX - curX) > 0.002 || Math.abs(targetY - curY) > 0.002) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = null;
     }
   }
 
-  startOrStop();
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) startOrStop();
-  });
-  if (typeof reducedMotionQuery.addEventListener === 'function') {
-    reducedMotionQuery.addEventListener('change', startOrStop);
-  }
+  hero.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType === 'touch' || isTouchDevice() || reducedMotionQuery.matches) return;
+      targetX = (e.clientX / window.innerWidth) * 2 - 1;
+      targetY = (e.clientY / window.innerHeight) * 2 - 1;
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    },
+    { passive: true }
+  );
 })();
 
 // ============================================
-// SEPARATED GALLERIES (PERSONAL WORK & CREATORS) + LIGHTBOX
+// SEPARATED GALLERIES (MY WORK & STREAMERS) + LIGHTBOX
 // ============================================
 (function initGalleriesAndLightbox() {
-  const workGrid = document.getElementById('galleryGrid');
+  const workGrid = document.getElementById('portfolioGrid');
   const creatorsGrid = document.getElementById('creatorsGrid');
   const filterWrap = document.getElementById('galleryFilters');
+  const viewAllBtn = document.getElementById('viewAllProjectsBtn');
+  const countLabel = document.getElementById('workCountLabel');
+  const totalArchiveCount = document.getElementById('totalArchiveCount');
+  const statDesignCount = document.getElementById('statDesignCount');
 
   const lightbox = document.getElementById('lightbox');
   const lightboxBackdrop = document.getElementById('lightboxBackdrop');
@@ -642,59 +371,78 @@ const CREATOR_WORK = [
   const lightboxNext = document.getElementById('lightboxNext');
   const lightboxClose = document.getElementById('lightboxClose');
 
+  if (totalArchiveCount) totalArchiveCount.textContent = String(PERSONAL_WORK.length);
+  if (statDesignCount) statDesignCount.textContent = String(PERSONAL_WORK.length + CREATOR_WORK.length);
+
   let activeFilter = 'all';
+  let showAllInAllMode = false;
   let activeCollection = PERSONAL_WORK;
   let currentProjectIndex = 0;
   let lastFocusedTrigger = null;
 
+  function padIndex(n) {
+    return String(n + 1).padStart(2, '0');
+  }
+
+  function getItemTags(item) {
+    if (Array.isArray(item.tags) && item.tags.length > 0) {
+      return item.tags;
+    }
+    const hint = `${item.categoryLabel || ''} ${item.sub || ''} ${item.title || ''}`.toLowerCase();
+    const tags = ['gaming'];
+    if (hint.includes('horror') || hint.includes('granny') || hint.includes('evil')) {
+      tags.push('horror');
+    } else if (hint.includes('story') || hint.includes('wukong') || hint.includes('rdr') || hint.includes('ghost') || hint.includes('last of us') || hint.includes('god of war') || hint.includes('sekiro')) {
+      tags.push('story');
+    } else if (hint.includes('gta') || hint.includes('cod') || hint.includes('valorant') || hint.includes('variety') || hint.includes('forza') || hint.includes('minecraft')) {
+      tags.push('variety');
+    } else {
+      tags.push('other');
+    }
+    return tags;
+  }
+
+  function isFeaturedItem(item) {
+    return item.featured === undefined ? true : Boolean(item.featured);
+  }
+
   function renderCollection(container, items, collectionRef, isCreatorSection) {
     if (!container) return;
+    container.innerHTML = '';
 
     items.forEach((project, idx) => {
       const card = document.createElement('article');
-      card.className = isCreatorSection ? 'g-card g-card--creator reveal' : 'g-card reveal';
-      card.dataset.cat = project.category;
-
-      const catLabel = isCreatorSection
-        ? project.sub
-        : (CATEGORY_LABELS[project.category] || 'Gaming');
+      const isFeaturedLayout = !isCreatorSection && idx < 2;
+      card.className = isFeaturedLayout ? 'work-card work-card--featured' : 'work-card';
+      card.dataset.index = String(idx);
 
       card.innerHTML = `
-        <button type="button" class="g-card__trigger" aria-label="Open ${project.title} project preview">
-          <div class="g-card__media">
-            <img src="${project.src}" alt="${project.title} — ${catLabel} YouTube thumbnail design" loading="lazy" decoding="async">
-            <div class="g-card__glare" aria-hidden="true"></div>
-            <div class="g-card__overlay" aria-hidden="true">
-              <span class="g-card__cat">${catLabel}</span>
-              <span class="g-card__inspect">Inspect ↗</span>
+        <button type="button" class="work-card__btn" aria-label="Open ${project.title} preview">
+          <div class="work-card__media">
+            <img
+              src="${project.src}"
+              alt="${project.title} — ${project.categoryLabel} thumbnail design"
+              width="1920"
+              height="1080"
+              loading="lazy"
+              decoding="async"
+            >
+            <div class="work-card__hover" aria-hidden="true">
+              <span class="work-card__badge">${project.sub}</span>
+              <span class="work-card__inspect">INSPECT FULLSCREEN &nearr;</span>
             </div>
           </div>
-          <div class="g-card__info">
-            <h3 class="g-card__title">${project.title}</h3>
-            <span class="g-card__sub">${project.sub}</span>
+          <div class="work-card__body">
+            <div class="work-card__left">
+              <span class="work-card__num">${padIndex(idx)}</span>
+              <h3 class="work-card__title">${project.title}</h3>
+            </div>
+            <span class="work-card__cat">${project.categoryLabel}</span>
           </div>
         </button>
       `;
 
-      const trigger = card.querySelector('.g-card__trigger');
-
-      trigger.addEventListener('pointermove', (e) => {
-        if (e.pointerType === 'touch' || isTouchDevice() || reducedMotionQuery.matches) return;
-        const rect = trigger.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width;
-        const ny = (e.clientY - rect.top) / rect.height;
-        const rx = (0.5 - ny) * 8;
-        const ry = (nx - 0.5) * 10;
-
-        trigger.style.transform = `translateY(-6px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-        trigger.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
-        trigger.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
-      });
-
-      trigger.addEventListener('pointerleave', () => {
-        trigger.style.transform = '';
-      });
-
+      const trigger = card.querySelector('.work-card__btn');
       trigger.addEventListener('click', () => {
         lastFocusedTrigger = trigger;
         openLightbox(collectionRef, idx);
@@ -704,29 +452,71 @@ const CREATOR_WORK = [
     });
   }
 
+  function applyPersonalVisibility() {
+    if (!workGrid) return;
+    const cards = Array.from(workGrid.querySelectorAll('.work-card'));
+    let visibleCount = 0;
+
+    cards.forEach((card, idx) => {
+      const item = PERSONAL_WORK[idx];
+      let visible = false;
+
+      if (activeFilter === 'all') {
+        visible = showAllInAllMode || isFeaturedItem(item);
+      } else {
+        visible = getItemTags(item).includes(activeFilter);
+      }
+
+      card.classList.toggle('is-hidden', !visible);
+      card.classList.toggle(
+        'work-card--featured',
+        activeFilter === 'all' ? idx < 2 : visibleCount < 2 && visible
+      );
+
+      if (visible) visibleCount++;
+    });
+
+    if (countLabel) {
+      countLabel.textContent = `Showing ${visibleCount} of ${PERSONAL_WORK.length} projects`;
+    }
+
+    if (viewAllBtn) {
+      const showToggle = activeFilter === 'all';
+      viewAllBtn.hidden = !showToggle;
+      viewAllBtn.classList.toggle('is-expanded', showAllInAllMode);
+      const featuredTotal = PERSONAL_WORK.filter(isFeaturedItem).length;
+      const labelSpan = viewAllBtn.querySelector('span');
+      if (labelSpan) {
+        labelSpan.innerHTML = showAllInAllMode
+          ? `SHOW FEATURED ONLY (${featuredTotal})`
+          : `VIEW ALL PROJECTS (${PERSONAL_WORK.length})`;
+      }
+    }
+  }
+
   renderCollection(workGrid, PERSONAL_WORK, PERSONAL_WORK, false);
   renderCollection(creatorsGrid, CREATOR_WORK, CREATOR_WORK, true);
+  applyPersonalVisibility();
 
-  // Personal work category filters
-  if (workGrid && filterWrap) {
+  if (filterWrap) {
     const filterButtons = Array.from(filterWrap.querySelectorAll('.filter'));
-    const workCards = Array.from(workGrid.querySelectorAll('.g-card'));
-
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         activeFilter = btn.dataset.filter || 'all';
         filterButtons.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-pressed', String(active));
+          const isCurrent = b === btn;
+          b.classList.toggle('is-active', isCurrent);
+          b.setAttribute('aria-pressed', String(isCurrent));
         });
-
-        workCards.forEach((card) => {
-          const match = activeFilter === 'all' || card.dataset.cat === activeFilter;
-          card.classList.toggle('is-hidden', !match);
-          if (match) card.classList.add('is-visible');
-        });
+        applyPersonalVisibility();
       });
+    });
+  }
+
+  if (viewAllBtn) {
+    viewAllBtn.addEventListener('click', () => {
+      showAllInAllMode = !showAllInAllMode;
+      applyPersonalVisibility();
     });
   }
 
@@ -734,8 +524,12 @@ const CREATOR_WORK = [
     if (collection === CREATOR_WORK) {
       return collection.map((_, idx) => idx);
     }
-    return collection.reduce((acc, p, idx) => {
-      if (activeFilter === 'all' || p.category === activeFilter) acc.push(idx);
+    return collection.reduce((acc, item, idx) => {
+      const visible =
+        activeFilter === 'all'
+          ? showAllInAllMode || isFeaturedItem(item)
+          : getItemTags(item).includes(activeFilter);
+      if (visible) acc.push(idx);
       return acc;
     }, []);
   }
@@ -746,9 +540,10 @@ const CREATOR_WORK = [
     const project = collection[index];
     if (!project) return;
 
-    const sectionTag = collection === CREATOR_WORK
-      ? `Creator Work • ${project.sub}`
-      : `${CATEGORY_LABELS[project.category] || 'Gaming'} • ${project.sub}`;
+    const sectionTag =
+      collection === CREATOR_WORK
+        ? `${padIndex(index)} / Work With Streamers • ${project.sub}`
+        : `${padIndex(index)} / ${project.categoryLabel} • ${project.sub}`;
 
     lightboxCat.textContent = sectionTag;
     lightboxTitle.textContent = project.title;
@@ -758,7 +553,12 @@ const CREATOR_WORK = [
 
     const related = collection
       .map((item, i) => ({ item, i }))
-      .filter((entry) => entry.i !== index && (collection === CREATOR_WORK || entry.item.category === project.category))
+      .filter(
+        (entry) =>
+          entry.i !== index &&
+          (collection === CREATOR_WORK ||
+            entry.item.categoryLabel === project.categoryLabel)
+      )
       .slice(0, 4);
 
     lightboxRelatedList.innerHTML = '';
@@ -769,7 +569,7 @@ const CREATOR_WORK = [
         relBtn.type = 'button';
         relBtn.className = 'lightbox__related-item';
         relBtn.setAttribute('aria-label', `Preview related design: ${item.title}`);
-        relBtn.innerHTML = `<img src="${item.src}" alt="${item.title}" loading="lazy" decoding="async">`;
+        relBtn.innerHTML = `<img src="${item.src}" alt="${item.title}" width="1920" height="1080" loading="lazy" decoding="async">`;
         relBtn.addEventListener('click', () => renderLightbox(collection, i));
         lightboxRelatedList.appendChild(relBtn);
       });
@@ -795,12 +595,10 @@ const CREATOR_WORK = [
 
   function stepLightbox(delta) {
     const visible = getVisibleIndices(activeCollection);
-    if (!visible.length) return;
-    const pos = visible.indexOf(currentProjectIndex);
-    const nextPos = pos === -1
-      ? 0
-      : (pos + delta + visible.length) % visible.length;
-    renderLightbox(activeCollection, visible[nextPos]);
+    const list = visible.length ? visible : activeCollection.map((_, i) => i);
+    const pos = list.indexOf(currentProjectIndex);
+    const nextPos = pos === -1 ? 0 : (pos + delta + list.length) % list.length;
+    renderLightbox(activeCollection, list[nextPos]);
   }
 
   if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
@@ -818,25 +616,42 @@ const CREATOR_WORK = [
       stepLightbox(1);
     }
   });
+
+  // Testimonial Proof Thumbnail Triggers
+  document.querySelectorAll('[data-proof-src]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetSrc = btn.getAttribute('data-proof-src');
+      const creatorIdx = CREATOR_WORK.findIndex((item) => item.src === targetSrc);
+      if (creatorIdx !== -1) {
+        lastFocusedTrigger = btn;
+        openLightbox(CREATOR_WORK, creatorIdx);
+        return;
+      }
+      const personalIdx = PERSONAL_WORK.findIndex((item) => item.src === targetSrc);
+      if (personalIdx !== -1) {
+        lastFocusedTrigger = btn;
+        openLightbox(PERSONAL_WORK, personalIdx);
+      }
+    });
+  });
 })();
 
 // ============================================
-// ABOUT PORTRAIT INTERACTIVE 3D TILT
+// ABOUT PORTRAIT SUBTLE INTERACTION
 // ============================================
 (function initAboutTilt() {
-  const stage = document.getElementById('aboutVisual');
   const portrait = document.getElementById('aboutPortrait');
-  if (!stage || !portrait) return;
+  if (!portrait) return;
 
-  stage.addEventListener('pointermove', (e) => {
+  portrait.addEventListener('pointermove', (e) => {
     if (e.pointerType === 'touch' || isTouchDevice() || reducedMotionQuery.matches) return;
-    const rect = stage.getBoundingClientRect();
+    const rect = portrait.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    portrait.style.transform = `rotateX(${(-ny * 10).toFixed(2)}deg) rotateY(${(nx * 12).toFixed(2)}deg)`;
+    portrait.style.transform = `perspective(900px) rotateX(${(-ny * 5).toFixed(2)}deg) rotateY(${(nx * 6).toFixed(2)}deg)`;
   });
 
-  stage.addEventListener('pointerleave', () => {
+  portrait.addEventListener('pointerleave', () => {
     portrait.style.transform = '';
   });
 })();
@@ -914,16 +729,137 @@ const CREATOR_WORK = [
         }
       });
     },
-    { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
   );
 
   targets.forEach((el) => observer.observe(el));
 })();
 
 // ============================================
+// ORDER PLATFORM SELECTOR MODAL (WHATSAPP / GMAIL / INSTA)
+// ============================================
+(function initOrderModal() {
+  const modal = document.getElementById('orderModal');
+  const backdrop = document.getElementById('orderModalBackdrop');
+  const closeBtn = document.getElementById('orderModalClose');
+  const planTag = document.getElementById('orderModalPlanTag');
+  const messageInput = document.getElementById('orderCustomMessage');
+  const copyBtn = document.getElementById('orderCopyBtn');
+  const statusEl = document.getElementById('orderModalStatus');
+  const whatsappLink = document.getElementById('orderWhatsappLink');
+  const gmailLink = document.getElementById('orderGmailLink');
+  const instaLink = document.getElementById('orderInstaLink');
+  const mailtoLink = document.getElementById('orderMailtoLink');
+  const triggers = document.querySelectorAll('[data-order-plan]');
+
+  if (!modal || !triggers.length || !messageInput) return;
+
+  const PLAN_PRESETS = {
+    single: {
+      tag: 'SINGLE THUMBNAIL • ₹470',
+      subject: 'Gaming Thumbnail Order — Single Thumbnail (₹470)',
+      message:
+        'Hey Vishv! I want to order a gaming thumbnail (Single Thumbnail — ₹470). Here is my game / video concept:'
+    },
+    bulk: {
+      tag: 'BULK ORDERS • CUSTOM DISCOUNTED PRICING',
+      subject: 'Bulk Gaming Thumbnail Order Inquiry — VishvSFX',
+      message:
+        'Hey Vishv! I want to discuss a Bulk Order for gaming thumbnails (custom discounted pricing). Number of thumbnails & schedule:'
+    }
+  };
+
+  let currentSubject = PLAN_PRESETS.single.subject;
+  let lastTrigger = null;
+
+  function syncChannelLinks() {
+    const body = messageInput.value.trim() || PLAN_PRESETS.single.message;
+    const encBody = encodeURIComponent(body);
+    const encSubject = encodeURIComponent(currentSubject);
+
+    if (whatsappLink) {
+      whatsappLink.href = `https://wa.me/918401136623?text=${encBody}`;
+    }
+    if (gmailLink) {
+      gmailLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=mvishv6@gmail.com&su=${encSubject}&body=${encBody}`;
+    }
+    if (mailtoLink) {
+      mailtoLink.href = `mailto:mvishv6@gmail.com?subject=${encSubject}&body=${encBody}`;
+    }
+  }
+
+  async function copyMessageToClipboard(feedbackText) {
+    const text = messageInput.value.trim();
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (statusEl) statusEl.textContent = feedbackText;
+    } catch {
+      messageInput.select();
+      try {
+        document.execCommand('copy');
+        if (statusEl) statusEl.textContent = feedbackText;
+      } catch {
+        if (statusEl) statusEl.textContent = 'Select and copy the message above before pasting.';
+      }
+    }
+  }
+
+  function openModal(planKey, trigger) {
+    const preset = PLAN_PRESETS[planKey] || PLAN_PRESETS.single;
+    lastTrigger = trigger;
+    currentSubject = preset.subject;
+    if (planTag) planTag.textContent = preset.tag;
+    messageInput.value = preset.message;
+    if (statusEl) statusEl.textContent = '';
+    syncChannelLinks();
+
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastTrigger) lastTrigger.focus();
+  }
+
+  triggers.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openModal(btn.getAttribute('data-order-plan'), btn);
+    });
+  });
+
+  messageInput.addEventListener('input', syncChannelLinks);
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      copyMessageToClipboard('Message copied to clipboard!');
+    });
+  }
+
+  if (instaLink) {
+    instaLink.addEventListener('click', () => {
+      copyMessageToClipboard('Message copied! Follow @vishvsfx & paste it in DM.');
+    });
+  }
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (backdrop) backdrop.addEventListener('click', closeModal);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) {
+      closeModal();
+    }
+  });
+})();
+
+// ============================================
 // SMOOTH ANCHOR SCROLL & BACK TO TOP
 // ============================================
-(function initSmoothLinksAndBackToTop() {
+(function initSmoothScroll() {
   const nav = document.querySelector('.nav');
   const backBtn = document.getElementById('backToTop');
   let activeScrollRaf = null;
@@ -935,14 +871,11 @@ const CREATOR_WORK = [
     }
   }
 
-  // Cancel programmatic scroll immediately if user takes over manually
   window.addEventListener('wheel', cancelActiveScroll, { passive: true });
   window.addEventListener('touchstart', cancelActiveScroll, { passive: true });
 
   function easeInOutQuart(t) {
-    return t < 0.5
-      ? 8 * t * t * t * t
-      : 1 - Math.pow(-2 * t + 2, 4) / 2;
+    return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
   }
 
   function scrollToY(targetY) {
@@ -952,17 +885,13 @@ const CREATOR_WORK = [
     const distance = targetY - start;
     if (Math.abs(distance) < 2) return;
 
-    // Scale duration naturally with distance (550ms .. 1150ms)
-    const duration = Math.min(1150, Math.max(550, Math.abs(distance) * 0.42));
+    const duration = Math.min(950, Math.max(460, Math.abs(distance) * 0.38));
     const startTime = performance.now();
 
     function step(now) {
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      const eased = easeInOutQuart(progress);
-      const nextY = start + distance * eased;
-
-      // Use behavior: 'instant' per frame so CSS scroll-behavior: smooth never fights rAF
+      const nextY = start + distance * easeInOutQuart(progress);
       window.scrollTo({ top: nextY, left: 0, behavior: 'instant' });
 
       if (progress < 1) {
@@ -977,11 +906,10 @@ const CREATOR_WORK = [
 
   function getTargetOffset(target) {
     if (!target || target.id === 'home' || target.id === 'top') return 0;
-    const navOffset = nav ? nav.getBoundingClientRect().height + 14 : 14;
+    const navOffset = nav ? nav.getBoundingClientRect().height + 12 : 12;
     return Math.max(0, target.getBoundingClientRect().top + window.scrollY - navOffset);
   }
 
-  // Delegated click handler for all hash links / CTA buttons
   document.addEventListener('click', (e) => {
     const link = e.target.closest('a[href^="#"]');
     if (!link) return;
@@ -998,7 +926,7 @@ const CREATOR_WORK = [
     try {
       history.replaceState(null, '', id);
     } catch {
-      // Ignore if restricted on local file:// URLs
+      // Ignore on restricted file:// origins
     }
   });
 
