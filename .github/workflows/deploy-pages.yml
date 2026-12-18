@@ -1,0 +1,57 @@
+name: Deploy VishvSFX Portfolio to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths-ignore:
+      - "**.md"
+      - ".gitignore"
+      - "_backup*/**"
+      - "*.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Keep concurrency protection without cancelling an active deployment mid-flight
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Stage static portfolio files
+        run: |
+          mkdir -p _site
+          cp index.html 404.html style.css script.js studio-config.js thumbnails-data.js .nojekyll _site/
+          for asset in "me.png" "default pfp.png" "my logo.jpg" "my logo.png"; do
+            if [ -f "$asset" ]; then
+              cp "$asset" _site/
+            fi
+          done
+          if [ -d "assets" ]; then
+            cp -R assets _site/
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
