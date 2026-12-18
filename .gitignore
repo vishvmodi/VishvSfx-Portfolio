@@ -1,0 +1,12 @@
+# Keep original unwatermarked thumbnails, backups, and archives out of the public GitHub Pages repo
+_backup/
+_backup_pre_rope/
+_backup_pre_upgrade/
+_backup_v2_pre/
+*.zip
+*.jpg
+!my logo.jpg
+*.jpeg
+*.png
+!my logo.png
+!default pfp.png
