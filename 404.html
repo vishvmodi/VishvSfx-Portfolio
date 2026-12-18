@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Page Not Found | VishvSFX</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#08080a">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('vishvsfx-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08080a;
+      --surface: #121216;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f5f5f7;
+      --text-muted: #9c9ca6;
+      --orange: #ff4e13;
+      --orange-glow: rgba(255, 78, 19, 0.28);
+      --grid-line: rgba(255, 78, 19, 0.12);
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f2eb;
+      --surface: #ffffff;
+      --border: rgba(20, 20, 23, 0.14);
+      --text: #141417;
+      --text-muted: #525059;
+      --orange-glow: rgba(255, 78, 19, 0.14);
+      --grid-line: rgba(255, 78, 19, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 42%, var(--orange-glow) 0%, transparent 56%),
+        radial-gradient(circle at 18% 85%, rgba(255, 78, 19, 0.08) 0%, transparent 45%);
+      z-index: 0;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 35%, transparent 100%);
+      animation: gridDrift 24s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      from { background-position: 0 0; }
+      to { background-position: 0 64px; }
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px clamp(20px, 4vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.75rem;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .brand span {
+      color: var(--orange);
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 7px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .main {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px clamp(20px, 4vw, 48px) 48px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      color: var(--orange);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 12px var(--orange);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    .code-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .code {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(7rem, 24vw, 15rem);
+      line-height: 0.85;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-shadow: 0 0 42px var(--orange-glow);
+      user-select: none;
+      animation: float404 4.5s ease-in-out infinite;
+    }
+
+    .code span {
+      color: var(--orange);
+    }
+
+    @keyframes float404 {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .desc {
+      font-size: clamp(0.96rem, 1.8vw, 1.08rem);
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 14px;
+    }
+
+    .path-chip {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin-bottom: 30px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn--primary {
+      background: var(--orange);
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(255, 78, 19, 0.32);
+    }
+
+    .btn--primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(255, 78, 19, 0.44);
+    }
+
+    .btn--ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn--ghost:hover {
+      border-color: var(--orange);
+      transform: translateY(-2px);
+    }
+
+    .footer {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px clamp(20px, 4vw, 48px) 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-grid,
+      .eyebrow::before,
+      .code {
+        animation: none;
+      }
+      .btn {
+        transition: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .actions {
+        width: 100%;
+        flex-direction: column;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-ambient" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a id="brandLink" href="./" class="brand" aria-label="VishvSFX Home">VISHV<span>SFX</span></a>
+    <span class="tag">ERROR 404 // ROUTE MISSING</span>
+  </header>
+
+  <main class="main">
+    <span class="eyebrow">SCENE NOT FOUND</span>
+    <div class="code-wrap">
+      <div class="code" aria-hidden="true">4<span>0</span>4</div>
+    </div>
+    <h1>THIS THUMBNAIL FRAME DOES NOT EXIST.</h1>
+    <p class="desc">
+      The page or project link you tried to open was moved, renamed, or never rendered in the VishvSFX studio archive.
+    </p>
+    <div class="path-chip" id="missingPathChip" aria-label="Requested path">/</div>
+
+    <div class="actions">
+      <a id="homeBtn" href="./" class="btn btn--primary">RETURN HOME &nearr;</a>
+      <a id="workBtn" href="./#work" class="btn btn--ghost">VIEW PORTFOLIO</a>
+      <a id="contactBtn" href="./#contact" class="btn btn--ghost">START A PROJECT</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>&copy; 2026 VISHVSFX STUDIO.</span>
+    <span>GAMING THUMBNAIL DESIGN</span>
+  </footer>
+
+  <script>
+    (function () {
+      var repoPrefix = '/VishvSfx-Portfolio';
+      var pathname = window.location.pathname || '/';
+      var isGitHubRepo =
+        pathname === repoPrefix || pathname.indexOf(repoPrefix + '/') === 0;
+      var homeRoot = isGitHubRepo ? repoPrefix + '/' : '/';
+
+      var brandLink = document.getElementById('brandLink');
+      var homeBtn = document.getElementById('homeBtn');
+      var workBtn = document.getElementById('workBtn');
+      var contactBtn = document.getElementById('contactBtn');
+      var pathChip = document.getElementById('missingPathChip');
+
+      if (brandLink) brandLink.href = homeRoot;
+      if (homeBtn) homeBtn.href = homeRoot;
+      if (workBtn) workBtn.href = homeRoot + '#work';
+      if (contactBtn) contactBtn.href = homeRoot + '#contact';
+      if (pathChip) pathChip.textContent = 'Requested route: ' + pathname;
+    })();
+  </script>
+</body>
+</html>
